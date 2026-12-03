@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leithaus</title>
+<meta name="theme-color" content="#0A0A0A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leithaus">
+<style>
+@font-face{font-family:Alexandria;font-weight:400;src:url(a400.ttf)}
+@font-face{font-family:Alexandria;font-weight:700;src:url(a700.ttf)}
+:root{--night:#0A0A0A;--flame:#FD361B;--sun:#FE9003;--crimson:#9C1112;--ember:#4A0607;--snow:#FAF4EE;--mist:#9a918b;--card:#161110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--night);color:var(--snow);font-family:Alexandria,system-ui,sans-serif}
+body{overscroll-behavior:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+main{flex:1;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 22px) 20px 24px;-webkit-overflow-scrolling:touch}
+.screen{display:none;animation:in .35s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{position:relative;border-radius:26px;padding:24px 22px 26px;overflow:hidden;margin-bottom:18px;
+ background:radial-gradient(120% 90% at 105% 115%,var(--sun) 0%,var(--flame) 22%,var(--crimson) 48%,var(--ember) 70%,var(--night) 100%)}
+.hero small{color:#ffe3c9;opacity:.85;font-size:12px}
+.hero h1{margin:6px 0 4px;font-size:26px;line-height:1.4;font-weight:700}
+.hero p{margin:0;font-size:14px;opacity:.9;line-height:1.7;max-width:80%}
+h2{font-size:15px;font-weight:700;margin:22px 2px 10px;color:var(--sun)}
+.card{background:var(--card);border:1px solid #2a1c19;border-radius:20px;padding:16px;margin-bottom:12px}
+.card b{display:block;font-size:15px;margin-bottom:4px;line-height:1.6}
+.card span{font-size:13px;color:var(--mist);line-height:1.7}
+.row{display:flex;gap:12px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--flame);flex:none;box-shadow:0 0 12px var(--flame)}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid #4a3a36;flex:none;display:grid;place-items:center;font-size:14px;color:transparent}
+.done .chk{background:var(--flame);border-color:var(--flame);color:#fff}
+.done b{opacity:.5;text-decoration:line-through}
+.bar{height:8px;border-radius:8px;background:#2a1c19;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--crimson),var(--flame),var(--sun))}
+.tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;background:#2a1c19;color:var(--sun);margin-inline-start:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px}
+.stats div{background:var(--card);border:1px solid #2a1c19;border-radius:18px;padding:14px 8px;text-align:center}
+.stats strong{display:block;font-size:22px;color:var(--snow)}
+.stats span{font-size:11px;color:var(--mist)}
+.note{font-size:11px;color:var(--mist);text-align:center;margin:20px 0 4px}
+nav{display:flex;background:rgba(14,10,9,.96);border-top:1px solid #2a1c19;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);backdrop-filter:blur(12px)}
+nav button{flex:1;background:none;border:0;color:var(--mist);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;cursor:pointer}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--sun)}
+nav button.on svg{stroke:var(--flame)}
+#off{display:none;position:fixed;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);background:var(--crimson);font-size:11px;padding:3px 14px;border-radius:0 0 12px 12px;z-index:5}
+.prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.prayers div{background:var(--card);border:1px solid #2a1c19;border-radius:14px;padding:10px 2px;text-align:center}
+.prayers span{display:block;font-size:11px;color:var(--mist)}.prayers b{font-size:14px}
+.prayers .nx{background:linear-gradient(160deg,var(--crimson),var(--flame));border-color:var(--flame)}.prayers .nx span{color:#ffe3c9}
+.plus{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--flame),var(--sun));color:#fff;font-size:26px;font-family:inherit}
+.steps{display:flex;gap:8px;margin-bottom:10px}.s{flex:1;text-align:center;font-style:normal;font-size:12px;padding:8px 0;border-radius:10px;background:#2a1c19;color:var(--mist)}.s.on{background:linear-gradient(135deg,var(--crimson),var(--flame));color:#fff}
+textarea{width:100%;min-height:120px;background:none;border:0;color:var(--snow);font:inherit;font-size:14px;line-height:1.8;resize:none;outline:none}
+nav button{font-size:10px}
+</style>
+</head>
+<body>
+<div id="off">أوفلاين، الصفحة شغالة</div>
+<div id="app">
+<main>
+ <section class="screen on" id="daily">
+  <div class="hero"><small id="date"></small><h1>صباح الخير يا محمد</h1><p>أول خطوة سؤال. إيه أهم حاجة النهارده؟</p></div>
+  <h2>الصلاة <span class="tag">مواعيد مثال</span></h2>
+  <div class="prayers"><div><span>الفجر</span><b>5:12</b></div><div><span>الضهر</span><b>11:52</b></div><div><span>العصر</span><b>2:44</b></div><div class="nx"><span>المغرب</span><b>5:00</b></div><div><span>العشاء</span><b>6:20</b></div></div>
+  <h2>الميّه</h2>
+  <div class="card"><div class="row" style="justify-content:space-between"><div><b><span id="wn" style="color:var(--snow);font-size:22px">0</span> / 8 كوباية</b><span>اشرب ميّه قبل القهوة</span></div><button class="plus" id="wp">+</button></div><div class="bar"><i id="wb" style="width:0"></i></div></div>
+  <h2>مهام النهارده</h2>
+  <div class="card row task" data-k="t1"><div class="chk">✓</div><div><b>مراجعة كتالوج تفصيلة</b><span>شغل · الساعة 2 الضهر</span></div></div>
+  <div class="card row task" data-k="t2"><div class="chk">✓</div><div><b>سكربت ريل Leithaus</b><span>محتوى · مسودة أولى</span></div></div>
+  <div class="card row task" data-k="t3"><div class="chk">✓</div><div><b>مذاكرة سكشن الجامعة</b><span>دراسة · ساعة</span></div></div>
+  <div class="card row task" data-k="t4"><div class="chk">✓</div><div><b>أذكار المساء</b><span>بعد المغرب</span></div></div>
+  <h2>من Leithaus Daily</h2>
+  <div class="card"><b>خبر ريادة أعمال</b><span>ملخص قصير بصورة، واضغط للقصة كاملة.</span></div>
+ </section>
+
+ <section class="screen" id="work">
+  <div class="hero"><small>الشركة</small><h1>Leithaus</h1><p>تشخيص الأول، بعدين الحل.</p></div>
+  <div class="stats"><div><strong>4</strong><span>عملاء شغالين</span></div><div><strong>3</strong><span>في الـ Pipeline</span></div><div><strong>2</strong><span>مهام للفريق</span></div></div>
+  <h2>العملاء</h2>
+  <div class="card"><div class="row"><div class="dot"></div><div><b>تفصيلة <span class="tag">شغال</span></b><span>ملابس مخصصة · الكتالوج قيد المراجعة</span></div></div></div>
+  <div class="card"><div class="row"><div class="dot" style="background:var(--sun);box-shadow:0 0 12px var(--sun)"></div><div><b>عميل جديد <span class="tag">D1 تشخيص</span></b><span>جلسة تشخيص الخميس</span></div></div></div>
+  <h2>Pipeline الـ 5D</h2>
+  <div class="card"><div class="steps"><i class="s on">D1</i><i class="s on">D2</i><i class="s">D3</i><i class="s">D4</i><i class="s">D5</i></div><span>تشخيص · فك · تصميم · تشغيل · توسّع</span></div>
+  <h2>الفريق</h2>
+  <div class="card"><b>مهام الفريق</b><span>تصميم غلاف · رد على عرض سعر</span></div>
+ </section>
+
+ <section class="screen" id="content">
+  <div class="hero"><small>المحتوى</small><h1>Leithaus على السوشيال</h1><p>Instagram · Facebook · LinkedIn</p></div>
+  <h2>الأسبوع ده</h2>
+  <div class="card"><b>بوست: Cut the Dark <span class="tag">جاهز</span></b><span>الخميس · Instagram</span></div>
+  <div class="card"><b>ريل: ليه التشخيص الأول <span class="tag">مسودة</span></b><span>الجمعة · Instagram + Facebook</span></div>
+  <div class="card"><b>بوست LinkedIn <span class="tag">فكرة</span></b><span>Business Solutions &amp; Building</span></div>
+  <h2>أفكار</h2>
+  <div class="card"><span>قصة نجاح عميل · قبل وبعد · سؤال الأسبوع</span></div>
+ </section>
+
+ <section class="screen" id="learn">
+  <div class="hero"><small>نتعلم إيه</small><h1>كورساتك</h1><p>كمّل من حيث وقفت.</p></div>
+  <div class="card"><b>أساسيات البراندينج <span class="tag">فيديو</span></b><span>الدرس 4 من 10</span><div class="bar"><i style="width:40%"></i></div></div>
+  <div class="card"><b>تصميم الهوية البصرية <span class="tag">كورس</span></b><span>الدرس 7 من 12</span><div class="bar"><i style="width:58%"></i></div></div>
+  <div class="card"><b>إدارة العملاء والمبيعات <span class="tag">قراءة</span></b><span>الفصل 2 من 8</span><div class="bar"><i style="width:25%"></i></div></div>
+  <h2>ناس نتعلم منهم</h2>
+  <div class="card"><b>8 أسماء</b><span>صورهم وأفكارهم في مكان واحد.</span></div>
+ </section>
+
+ <section class="screen" id="more">
+  <div class="hero"><small>فلوسك وأفكارك</small><h1>الفلوس والملاحظات</h1><p>كل حاجة في مكان واحد.</p></div>
+  <h2>الفلوس <span class="tag">أرقام مثال</span></h2>
+  <div class="stats"><div><strong>42K</strong><span>دخل الشهر</span></div><div><strong>18K</strong><span>مصاريف</span></div><div><strong>24K</strong><span>الصافي</span></div></div>
+  <div class="card"><b>مستحقات من عملاء</b><span>تفصيلة 8,000 ج · الخميس القادم</span></div>
+  <div class="card"><b>اشتراكات</b><span>أدوات التصميم · الاستضافة · 3 اشتراكات</span></div>
+  <h2>ملاحظات</h2>
+  <div class="card"><textarea id="nt" placeholder="اكتب فكرة أو ملاحظة... بتتحفظ على موبايلك"></textarea></div>
+ </section>
+ <p class="note">نسخة تجريبية ببيانات مثال</p>
+</main>
+<nav>
+ <button class="on" data-s="daily"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="4"/><path d="M12 4v3M4.5 10l2 1.5M19.5 10l-2 1.5M3 20h18"/></svg>اليوم</button>
+ <button data-s="work"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg>Leithaus</button>
+ <button data-s="content"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>المحتوى</button>
+ <button data-s="learn"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10.5V15c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/></svg>نتعلم</button>
+ <button data-s="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>المزيد</button>
+</nav>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#date').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+function go(id){$$('.screen').forEach(e=>e.classList.toggle('on',e.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));$('main').scrollTop=0;try{localStorage.lhTab=id}catch(e){}}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+let st={};try{st=JSON.parse(localStorage.lhTasks||'{}')}catch(e){}
+$$('.task').forEach(t=>{if(st[t.dataset.k])t.classList.add('done');t.onclick=()=>{t.classList.toggle('done');st[t.dataset.k]=t.classList.contains('done');try{localStorage.lhTasks=JSON.stringify(st)}catch(e){}}});
+const q=location.hash.slice(1);if(['daily','work','content','learn','more'].includes(q))go(q);else try{if(localStorage.lhTab)go(localStorage.lhTab)}catch(e){}
+let w=+(localStorage.lhW||0);function rw(){$('#wn').textContent=w;$('#wb').style.width=Math.min(100,w/8*100)+'%'}$('#wp').onclick=()=>{w=w>=8?0:w+1;try{localStorage.lhW=w}catch(e){}rw()};rw();
+$('#nt').value=localStorage.lhN||'';$('#nt').oninput=e=>{try{localStorage.lhN=e.target.value}catch(x){}};
+function off(){$('#off').style.display=navigator.onLine?'none':'block'}addEventListener('online',off);addEventListener('offline',off);off();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>
